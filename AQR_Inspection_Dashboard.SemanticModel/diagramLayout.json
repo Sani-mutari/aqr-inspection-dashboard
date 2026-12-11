@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 320,
+        "y": 84
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 771.33049804540553,
+            "y": 334.50363871551451
+          },
+          "nodeIndex": "tbl_Calendar",
+          "nodeLineageTag": "91e31d7d-d95b-4bce-bb01-48306549479f",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.1683497219214,
+            "y": 181.31726108840064
+          },
+          "nodeIndex": "tbl_Entities",
+          "nodeLineageTag": "9f3e4d72-406b-458b-8483-ac0f5ca13ec1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 381.55314501971606,
+            "y": 535.007277431029
+          },
+          "nodeIndex": "tbl_Findings",
+          "nodeLineageTag": "7096cd59-e1f1-4ef4-ac42-673356e52d16",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 620.33049804540553,
+            "y": -50
+          },
+          "nodeIndex": "tbl_Penalties",
+          "nodeLineageTag": "e099d7a5-a2ef-48a1-8ec6-9d448f3ba696",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 213.68963953612024
+          },
+          "nodeIndex": "tbl_Referrals",
+          "nodeLineageTag": "855d7c07-d904-4573-bd28-74d08f90d39d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1005.3304980454055,
+            "y": 340.50363871551451
+          },
+          "nodeIndex": "Dax_house",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

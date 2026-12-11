@@ -1,0 +1,79 @@
+table tbl_Referrals
+	lineageTag: 855d7c07-d904-4573-bd28-74d08f90d39d
+
+	column ReferralID
+		dataType: string
+		lineageTag: 1c53fa16-6782-4466-b2ff-43b1ad4d8c31
+		summarizeBy: none
+		sourceColumn: ReferralID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit code'
+		dataType: string
+		lineageTag: 00023538-9f80-4661-8cc1-e3e04a97d3d9
+		summarizeBy: none
+		sourceColumn: Unit code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: 670f26f5-94c0-4e71-912e-dffd3308bf07
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column EntityID
+		dataType: string
+		lineageTag: 9e6c0603-fef4-49d1-80bc-e75da7ab4601
+		summarizeBy: none
+		sourceColumn: EntityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entity
+		dataType: string
+		lineageTag: 1a5cc100-d657-48b2-bfcc-5ee3c3a0d85b
+		summarizeBy: none
+		sourceColumn: Entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reg. No.'
+		dataType: string
+		lineageTag: c01185a7-13dc-4500-8450-f15702aafd0c
+		summarizeBy: none
+		sourceColumn: Reg. No.
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item(s)
+		dataType: string
+		lineageTag: dc1003f9-9869-489a-b6c1-a5f1259aa076
+		summarizeBy: none
+		sourceColumn: Item(s)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Matter referred'
+		dataType: string
+		lineageTag: 6eb026a8-6f21-41aa-be05-acf05d41e139
+		summarizeBy: none
+		sourceColumn: Matter referred
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_Referrals = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(DataFile), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_Referrals", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"ReferralID", type text}, {"Unit code", type text}, {"Unit", type text}, {"EntityID", type text}, {"Entity", type text}, {"Reg. No.", type text}, {"Item(s)", type text}, {"Matter referred", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

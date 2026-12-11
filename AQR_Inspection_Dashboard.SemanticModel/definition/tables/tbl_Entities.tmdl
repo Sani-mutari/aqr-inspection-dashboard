@@ -1,0 +1,186 @@
+table tbl_Entities
+	lineageTag: 9f3e4d72-406b-458b-8483-ac0f5ca13ec1
+
+	column EntityID
+		dataType: string
+		lineageTag: 6a71f99d-5b91-4a92-8a9b-2847395ada61
+		summarizeBy: none
+		sourceColumn: EntityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entity
+		dataType: string
+		lineageTag: 518695e8-b0d5-494f-9b14-7472d277375b
+		summarizeBy: none
+		sourceColumn: Entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reg. No.'
+		dataType: string
+		lineageTag: 3e68380a-01b9-422e-89b7-1bd89d09e086
+		summarizeBy: none
+		sourceColumn: Reg. No.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reg. No. source'
+		dataType: string
+		lineageTag: 4c24b0eb-8505-4bba-aef6-06c6cda8a904
+		summarizeBy: none
+		sourceColumn: Reg. No. source
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Short name'
+		dataType: string
+		lineageTag: c533de87-0927-4411-9487-0edd61371b16
+		summarizeBy: none
+		sourceColumn: Short name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inspection date'
+		dataType: int64
+		formatString: 0
+		lineageTag: cd7d7364-9e2f-4573-a93b-c9b8b95c913a
+		summarizeBy: sum
+		sourceColumn: Inspection date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inspection month'
+		dataType: string
+		lineageTag: 13fdd9a6-ac03-4fc1-992c-3cc3f463fdbb
+		summarizeBy: none
+		sourceColumn: Inspection month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year under review'
+		dataType: string
+		lineageTag: 052202ea-aef6-4a11-8e44-4bf8a492ab8a
+		summarizeBy: none
+		sourceColumn: Year under review
+
+		annotation SummarizationSetBy = Automatic
+
+	column Auditor
+		dataType: string
+		lineageTag: ddfafbd3-a8c2-4f07-bf3c-4f0e2dc14f6e
+		summarizeBy: none
+		sourceColumn: Auditor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Meeting duration'
+		dataType: string
+		lineageTag: 557d81b2-7f20-4ca9-b782-969e63ad7f90
+		summarizeBy: none
+		sourceColumn: Meeting duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Duration (hours)'
+		dataType: double
+		lineageTag: e4241609-300e-43a2-9fc5-e11926d83c13
+		summarizeBy: sum
+		sourceColumn: Duration (hours)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Type 1 count'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bb02fef-3bbf-4244-8110-4fc0d92cb35f
+		summarizeBy: sum
+		sourceColumn: Type 1 count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type 1 amount (USD)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9db4ddbb-6061-4449-8a76-fda49d27e611
+		summarizeBy: sum
+		sourceColumn: Type 1 amount (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type 2 amount (USD)'
+		dataType: int64
+		formatString: 0
+		lineageTag: ae8f93f3-ee4a-4dda-b1bd-25359bccbc0d
+		summarizeBy: sum
+		sourceColumn: Type 2 amount (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MTC (USD)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1dadf6a3-9dd1-4c91-b5e4-506345373c8c
+		summarizeBy: sum
+		sourceColumn: MTC (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total recommended (USD)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8cd4ca68-de8a-4666-a323-1232651ccb38
+		summarizeBy: sum
+		sourceColumn: Total recommended (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Type 2 flag'
+		dataType: string
+		lineageTag: 1eb2cbee-0555-4105-a1a0-2c6f8dad879c
+		summarizeBy: none
+		sourceColumn: Type 2 flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Findings
+		dataType: int64
+		formatString: 0
+		lineageTag: a628d5a6-f68a-4f30-b366-ea59ccedbcd1
+		summarizeBy: sum
+		sourceColumn: Findings
+
+		annotation SummarizationSetBy = Automatic
+
+	column Infractions
+		dataType: int64
+		formatString: 0
+		lineageTag: 14ee69d2-be59-4d9d-b98d-328059ea0e67
+		summarizeBy: sum
+		sourceColumn: Infractions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Referrals
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fc537bd-9ca7-485f-9fda-bd1d76ee73e7
+		summarizeBy: sum
+		sourceColumn: Referrals
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_Entities = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(DataFile), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_Entities", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"EntityID", type text}, {"Entity", type text}, {"Reg. No.", type text}, {"Reg. No. source", type text}, {"Short name", type text}, {"Inspection date", Int64.Type}, {"Inspection month", type text}, {"Year under review", type text}, {"Auditor", type text}, {"Meeting duration", type text}, {"Duration (hours)", type number}, {"Type 1 count", Int64.Type}, {"Type 1 amount (USD)", Int64.Type}, {"Type 2 amount (USD)", Int64.Type}, {"MTC (USD)", Int64.Type}, {"Total recommended (USD)", Int64.Type}, {"Type 2 flag", type text}, {"Findings", Int64.Type}, {"Infractions", Int64.Type}, {"Referrals", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

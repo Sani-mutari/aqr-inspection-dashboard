@@ -1,0 +1,86 @@
+table tbl_Calendar
+	lineageTag: 91e31d7d-d95b-4bce-bb01-48306549479f
+
+	column Date
+		dataType: int64
+		formatString: 0
+		lineageTag: cc479910-3e69-4dd0-a744-71dab14b1356
+		summarizeBy: sum
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day label'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 31aea99f-3a71-4e8e-a9aa-1d52b5733bc2
+		summarizeBy: none
+		sourceColumn: Day label
+
+		variation Variation
+			isDefault
+			relationship: 87ed6dea-91ae-49ad-9de9-3c5c1827d6ad
+			defaultHierarchy: LocalDateTable_d77e9b02-a8e7-4e5c-a943-563977c4fbbb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month no.'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4de0f491-f07d-46a4-9421-80be5190c490
+		summarizeBy: sum
+		sourceColumn: Month no.
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 28dcd3b7-33d8-4acf-a4be-149ac8b553b7
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ISO week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b783b96-8045-4fc3-8deb-c695d5a5392a
+		summarizeBy: sum
+		sourceColumn: ISO week
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		dataType: string
+		lineageTag: 88c2d1f6-877f-4ab6-b1ab-5e36925720d1
+		summarizeBy: none
+		sourceColumn: Weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cycle
+		dataType: string
+		lineageTag: 0924cd3f-ee0c-48b1-af2c-53e03e10bf66
+		summarizeBy: none
+		sourceColumn: Cycle
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day short' = FORMAT(tbl_Calendar[Day label], "d mmm")
+		dataType: string
+		lineageTag: bb78044a-3692-44b9-978b-6f48bfc77c6e
+
+	partition tbl_Calendar = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(DataFile), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_Calendar", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"Date", Int64.Type}, {"Day label", type date}, {"Month no.", Int64.Type}, {"Month", type text}, {"ISO week", Int64.Type}, {"Weekday", type text}, {"Cycle", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

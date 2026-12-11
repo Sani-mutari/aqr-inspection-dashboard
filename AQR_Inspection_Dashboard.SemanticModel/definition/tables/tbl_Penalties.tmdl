@@ -1,0 +1,82 @@
+table tbl_Penalties
+	lineageTag: e099d7a5-a2ef-48a1-8ec6-9d448f3ba696
+
+	column EntityID
+		dataType: string
+		lineageTag: b0e84abf-3d30-436a-9a55-b66688d6aec7
+		summarizeBy: none
+		sourceColumn: EntityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entity
+		dataType: string
+		lineageTag: 0fe1b31f-3dbc-4544-9f13-30df181623c4
+		summarizeBy: none
+		sourceColumn: Entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reg. No.'
+		dataType: string
+		lineageTag: f6e77424-f9b9-4952-b4ea-4eeb1f99c906
+		summarizeBy: none
+		sourceColumn: Reg. No.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Short name'
+		dataType: string
+		lineageTag: 3e644eb9-a439-4b01-9905-89c7adab53dc
+		summarizeBy: none
+		sourceColumn: Short name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Component
+		dataType: string
+		lineageTag: a5aa26d3-ca38-44db-be13-28d476600bc5
+		summarizeBy: none
+		sourceColumn: Component
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Component sort'
+		dataType: int64
+		formatString: 0
+		lineageTag: 22d1fb53-f401-499d-9cc4-9ec4bc499b75
+		summarizeBy: sum
+		sourceColumn: Component sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e98b08a-975b-485b-8904-5e4725375018
+		summarizeBy: sum
+		sourceColumn: Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Amount (USD)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8407b5c5-acc9-4788-8c78-7f10e2c77fc9
+		summarizeBy: sum
+		sourceColumn: Amount (USD)
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_Penalties = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(DataFile), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_Penalties", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"EntityID", type text}, {"Entity", type text}, {"Reg. No.", type text}, {"Short name", type text}, {"Component", type text}, {"Component sort", Int64.Type}, {"Count", Int64.Type}, {"Amount (USD)", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

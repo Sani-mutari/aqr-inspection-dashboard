@@ -1,0 +1,181 @@
+/// Measures table for the AQR Q2 2026 Inspection Overview dashboard
+table Dax_house
+	lineageTag: 9deb649a-7daa-4279-afff-57b0da9286a1
+
+	/// Total Recommended penalty (Type 1 + Type 2 + MTC), USD
+	measure 'Recommended Penalty' = SUM(tbl_Penalties[Amount (USD)])
+		formatString: """$""#,0,,.0#""m"""
+		displayFolder: 1. KPIs
+		lineageTag: cbc9030d-1654-4cea-bd03-a7497c3a47fb
+
+	/// Number of entities inspected in the current selection
+	measure 'Entities Inspected' = DISTINCTCOUNT(tbl_Entities[EntityID])
+		formatString: #,##0
+		displayFolder: 1. KPIs
+		lineageTag: f6ddf8d6-ed3f-4ab5-9bb9-65022c0f1382
+
+	/// All PIEs in the Q2 2026 cycle, ignoring filters
+	measure 'Entities In Scope' = CALCULATE(DISTINCTCOUNT(tbl_Entities[EntityID]), REMOVEFILTERS(tbl_Entities))
+		formatString: #,##0
+		displayFolder: 1. KPIs
+		lineageTag: df61acd8-b52f-4270-ba78-742ea07c8c36
+
+	/// Items raised in the inspection minutes
+	measure 'Findings Raised' = COUNTROWS(tbl_Findings)
+		formatString: #,##0
+		displayFolder: 1. KPIs
+		lineageTag: 7c77afbf-2df8-498c-8fcb-bc04d9b558b7
+
+	/// Average findings per inspected entity
+	measure 'Findings per Entity' = DIVIDE([Findings Raised], [Entities Inspected])
+		formatString: 0.0
+		displayFolder: 1. KPIs
+		lineageTag: ff7e6dfd-d586-4ac9-ae95-6fe69c74e422
+
+	/// Findings classified as Infraction
+	measure Infractions = CALCULATE([Findings Raised], KEEPFILTERS(tbl_Findings[Category] = "Infraction"))
+		formatString: #,##0
+		displayFolder: 1. KPIs
+		lineageTag: 4306f2ab-66c9-4542-81da-6cb6bfd72391
+
+	/// Infractions as a share of findings
+	measure 'Infraction %' = DIVIDE([Infractions], [Findings Raised])
+		formatString: 0.0%
+		displayFolder: 1. KPIs
+		lineageTag: eb566880-5d2b-4542-8d60-042bac77c1ea
+
+	/// Count of Type 1 sanctions (USD 250k each)
+	measure 'Type 1 Sanctions' = SUM(tbl_Entities[Type 1 count])
+		formatString: #,##0
+		displayFolder: 1. KPIs
+		lineageTag: 80c3fa59-757b-4ad7-a195-de7dac59b3a8
+
+	/// Entities with a Type 2 sanction recommended (USD 750k each)
+	measure 'Type 2 Sanctions' = CALCULATE(COUNTROWS(tbl_Entities), KEEPFILTERS(tbl_Entities[Type 2 amount (USD)] > 0))
+		formatString: #,##0
+		displayFolder: 1. KPIs
+		lineageTag: b8f76e58-1373-4255-a199-bb18f1b5b34e
+
+	/// Matters referred to review units / units
+	measure Referrals = COUNTROWS(tbl_Referrals)
+		formatString: #,##0
+		displayFolder: 1. KPIs
+		lineageTag: ee15c681-f96a-46b9-b00f-f85cc4a38fcf
+
+	/// Type 1 penalty amount, USD
+	measure 'Type 1 Amount' = SUM(tbl_Entities[Type 1 amount (USD)])
+		formatString: """$""#,0,,.0#""m"""
+		displayFolder: 2. Penalties
+		lineageTag: f64d38d4-fe11-4630-b776-9a8cf90b059f
+
+	/// Type 2 penalty amount, USD
+	measure 'Type 2 Amount' = SUM(tbl_Entities[Type 2 amount (USD)])
+		formatString: """$""#,0,,.0#""m"""
+		displayFolder: 2. Penalties
+		lineageTag: 0c1119fb-4858-4a47-8bde-f9e3e2eccfbe
+
+	/// Management time charge, USD
+	measure 'MTC Amount' = SUM(tbl_Entities[MTC (USD)])
+		formatString: """$""#,0,,.0#""m"""
+		displayFolder: 2. Penalties
+		lineageTag: b05f3c1f-4008-41d5-b2cb-1a1c3f1dab2c
+
+	/// Average Recommended penalty per entity
+	measure 'Avg Penalty per Entity' = DIVIDE([Recommended Penalty], [Entities Inspected])
+		formatString: """$""#,0,,.0#""m"""
+		displayFolder: 2. Penalties
+		lineageTag: 5eb55cd8-1eda-4323-9a7e-a62697a009ce
+
+	/// Running total of Recommended penalty by inspection date; blank on days with no inspection
+	measure 'Cumulative Penalty' =
+			VAR _d = MAX(tbl_Calendar[Date])
+			RETURN
+			IF(
+			    NOT ISBLANK([Entities Inspected]),
+			    CALCULATE([Recommended Penalty], REMOVEFILTERS(tbl_Calendar), tbl_Calendar[Date] <= _d)
+			)
+		formatString: """$""#,0,,.0#""m"""
+		displayFolder: 2. Penalties
+		lineageTag: 15e92efb-f6ba-4677-8763-61e9a1f97923
+
+	/// Hours spent in the inspection meeting
+	measure 'Meeting Hours' = SUM(tbl_Entities[Duration (hours)])
+		formatString: 0.0
+		displayFolder: 3. Entity detail
+		lineageTag: 6baa3ed9-1ad0-4c7f-b494-d63702eadf47
+
+	/// Inspection date as text, for one entity (date column is stored as an Excel serial)
+	measure 'Inspection Date Label' = IF(HASONEVALUE(tbl_Entities[EntityID]), FORMAT(DATE(1899,12,30) + MIN(tbl_Entities[Inspection date]), "dd mmm yyyy"))
+		displayFolder: 3. Entity detail
+		lineageTag: 9bb490a6-6066-4290-ae85-4e8b77d1d3ae
+
+	/// Text flag for the scatter tooltip and scorecard
+	measure 'Type 2 Status' = IF([Type 2 Sanctions] > 0, "Type 2 recommended", "No Type 2")
+		displayFolder: 3. Entity detail
+		lineageTag: ffc59cf8-3298-4d28-80cb-fce9d42a1e61
+
+	/// KPI card subtitle
+	measure 'Lbl Entities' = "of " & FORMAT([Entities In Scope], "0") & " PIEs"
+		displayFolder: 4. Labels
+		lineageTag: 38a9b250-b5c4-4b2b-a240-abc9b059bc8c
+
+	/// KPI card subtitle
+	measure 'Lbl Findings' = IF([Entities Inspected] > 0, FORMAT([Findings per Entity], "0.0") & " per entity", "–")
+		displayFolder: 4. Labels
+		lineageTag: b91f73cb-18c7-40a7-9896-1e942bb55a14
+
+	/// KPI card subtitle
+	measure 'Lbl Infractions' = IF([Findings Raised] > 0, FORMAT([Infraction %], "0.0%") & " of findings", "–")
+		displayFolder: 4. Labels
+		lineageTag: 2becad94-c9cc-46d3-8e9a-14ce9215498b
+
+	/// KPI card subtitle
+	measure 'Lbl Type 1' = "$250k each"
+		displayFolder: 4. Labels
+		lineageTag: 994df70a-64bd-4a06-9682-54918096429a
+
+	/// KPI card subtitle
+	measure 'Lbl Type 2' = "$750k each"
+		displayFolder: 4. Labels
+		lineageTag: 4755a0c8-b9cc-41bd-bc4a-cd011fd8ea34
+
+	/// KPI card subtitle
+	measure 'Lbl Recommended Penalty' = "incl. " & FORMAT(COALESCE([MTC Amount], 0), """$""#,0,,.0#""m""") & " MTC"
+		displayFolder: 4. Labels
+		lineageTag: 2571fdbc-e2b0-4931-9e0c-9dba0b4d57a5
+
+	/// KPI card subtitle
+	measure 'Lbl Referrals' = "to review units"
+		displayFolder: 4. Labels
+		lineageTag: c1b125c2-1431-4377-ad00-3fae62926f3e
+
+	/// Dynamic report subtitle with the inspection date range
+	measure 'Header Subtitle' =
+			VAR _min = CALCULATE(MIN(tbl_Entities[Inspection date]))
+			VAR _max = CALCULATE(MAX(tbl_Entities[Inspection date]))
+			RETURN
+			"Inspection findings, sanctions and enforcement impact · "
+			    & FORMAT(DATE(1899,12,30) + _min, "d mmm") & " – " & FORMAT(DATE(1899,12,30) + _max, "d mmm yyyy")
+		displayFolder: 4. Labels
+		lineageTag: 7490395d-b89a-42db-9611-f10269f300d9
+
+	/// Report title
+	measure 'Header Title' = "AQR Q2 2026 Inspection Overview"
+		displayFolder: 4. Labels
+		lineageTag: 23d472ff-8b64-4765-8087-297c157120b9
+
+	measure Baseline = 0
+		formatString: 0
+		displayFolder: 2. Penalties
+		lineageTag: a24b1576-f6c8-454a-bccc-1850091a609c
+
+	column Measures
+		isHidden
+		lineageTag: a4ff8b23-229f-48f1-982a-29fd08551c6e
+		isNameInferred
+		sourceColumn: [Measures]
+
+	partition Dax_house = calculated
+		mode: import
+		source = ROW("Measures", BLANK())
+

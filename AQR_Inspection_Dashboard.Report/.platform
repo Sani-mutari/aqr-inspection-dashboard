@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "AQR_Inspection_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "269b2f01-803a-4ed6-8cf5-c17ab6a979c9"
+  }
+}

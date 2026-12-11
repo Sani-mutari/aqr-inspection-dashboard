@@ -1,0 +1,90 @@
+table tbl_Findings
+	lineageTag: 7096cd59-e1f1-4ef4-ac42-673356e52d16
+
+	column FindingID
+		dataType: string
+		lineageTag: d6bf7274-8e12-4f52-89df-c1e4821923ad
+		summarizeBy: none
+		sourceColumn: FindingID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EntityID
+		dataType: string
+		lineageTag: 3ccae12f-2288-4879-95c7-39b385f8a530
+		summarizeBy: none
+		sourceColumn: EntityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entity
+		dataType: string
+		lineageTag: 27a936f5-b3da-40a3-a4d6-cbbd88a13822
+		summarizeBy: none
+		sourceColumn: Entity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reg. No.'
+		dataType: string
+		lineageTag: d5c39333-2e5d-4343-b5d2-4c41f2d8af91
+		summarizeBy: none
+		sourceColumn: Reg. No.
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item no.'
+		dataType: int64
+		formatString: 0
+		lineageTag: eed4114c-90e8-4edb-84ef-9ced9415411d
+		summarizeBy: sum
+		sourceColumn: Item no.
+
+		annotation SummarizationSetBy = Automatic
+
+	column Topic
+		dataType: string
+		lineageTag: b87a2c14-ac55-4865-97dd-f859e27e9118
+		summarizeBy: none
+		sourceColumn: Topic
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: be03603e-12e0-4e8e-9337-7c2405946b5f
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Category sort'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e72df03-d918-4aa1-84be-f25cf4c0a289
+		summarizeBy: sum
+		sourceColumn: Category sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is infraction'
+		dataType: int64
+		formatString: 0
+		lineageTag: 654f4f2a-3d53-428a-94fe-2456555d153c
+		summarizeBy: sum
+		sourceColumn: Is infraction
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_Findings = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(DataFile), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_Findings", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"FindingID", type text}, {"EntityID", type text}, {"Entity", type text}, {"Reg. No.", type text}, {"Item no.", Int64.Type}, {"Topic", type text}, {"Category", type text}, {"Category sort", Int64.Type}, {"Is infraction", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

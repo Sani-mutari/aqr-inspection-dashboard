@@ -1,0 +1,21 @@
+relationship 87ed6dea-91ae-49ad-9de9-3c5c1827d6ad
+	joinOnDateBehavior: datePartOnly
+	fromColumn: tbl_Calendar.'Day label'
+	toColumn: LocalDateTable_d77e9b02-a8e7-4e5c-a943-563977c4fbbb.Date
+
+relationship AutoDetected_6ed09227-f629-4156-bdf5-824f8a52ad65
+	fromColumn: tbl_Findings.EntityID
+	toColumn: tbl_Entities.EntityID
+
+relationship AutoDetected_a30049e0-3caf-4bd6-a908-9702f9594c17
+	fromColumn: tbl_Penalties.EntityID
+	toColumn: tbl_Entities.EntityID
+
+relationship AutoDetected_d38bf211-06b6-4391-a144-3d55982c9492
+	fromColumn: tbl_Referrals.EntityID
+	toColumn: tbl_Entities.EntityID
+
+relationship Entities_InspectionDate_Calendar
+	fromColumn: tbl_Entities.'Inspection date'
+	toColumn: tbl_Calendar.Date
+

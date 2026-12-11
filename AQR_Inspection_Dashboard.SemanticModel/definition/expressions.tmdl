@@ -1,0 +1,5 @@
+expression DataFile = "C:\Users\USER\OneDrive\Documents\AQR_Inspection_Dashboard\data\AQR_Q2_2026_Dataset.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e585104f-fb9d-4a05-9921-759b191db95a
+
+	annotation PBI_ResultType = Text
+

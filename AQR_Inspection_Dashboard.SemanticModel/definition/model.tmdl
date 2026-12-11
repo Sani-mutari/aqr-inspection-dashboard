@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["tbl_Entities","tbl_Findings","tbl_Penalties","tbl_Referrals","tbl_Calendar"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table tbl_Entities
+ref table tbl_Findings
+ref table tbl_Penalties
+ref table tbl_Referrals
+ref table tbl_Calendar
+ref table DateTableTemplate_d654b099-2980-4384-ae32-5206ed556f6c
+ref table LocalDateTable_d77e9b02-a8e7-4e5c-a943-563977c4fbbb
+ref table Dax_house
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "AQR_Inspection_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "91c4bb33-950e-4255-9401-0a3adac06860"
+  }
+}

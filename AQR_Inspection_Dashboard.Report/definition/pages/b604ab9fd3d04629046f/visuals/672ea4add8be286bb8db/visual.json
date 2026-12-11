@@ -1,0 +1,302 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "672ea4add8be286bb8db",
+  "position": {
+    "x": 827.14285714285722,
+    "y": 637.14285714285722,
+    "z": 37001,
+    "height": 385.71428571428572,
+    "width": 1080,
+    "tabOrder": 37001
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "tbl_Entities"
+                    }
+                  },
+                  "Property": "Short name"
+                }
+              },
+              "queryRef": "tbl_Entities.Short name",
+              "nativeQueryRef": "Short name",
+              "active": true,
+              "displayName": "Entity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "tbl_Entities"
+                    }
+                  },
+                  "Property": "Year under review"
+                }
+              },
+              "queryRef": "tbl_Entities.Year under review",
+              "nativeQueryRef": "Year under review",
+              "active": true,
+              "displayName": "Year under review"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "tbl_Entities"
+                    }
+                  },
+                  "Property": "Auditor"
+                }
+              },
+              "queryRef": "tbl_Entities.Auditor",
+              "nativeQueryRef": "Auditor",
+              "active": true,
+              "displayName": "Auditor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax_house"
+                    }
+                  },
+                  "Property": "Findings Raised"
+                }
+              },
+              "queryRef": "Dax_house.Findings Raised",
+              "nativeQueryRef": "Findings Raised",
+              "active": true,
+              "displayName": "Findings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax_house"
+                    }
+                  },
+                  "Property": "Infraction %"
+                }
+              },
+              "queryRef": "Dax_house.Infraction %",
+              "nativeQueryRef": "Infraction %",
+              "active": true,
+              "displayName": "Infraction share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax_house"
+                    }
+                  },
+                  "Property": "Type 1 Amount"
+                }
+              },
+              "queryRef": "Dax_house.Type 1 Amount",
+              "nativeQueryRef": "Type 1 Amount",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax_house"
+                    }
+                  },
+                  "Property": "Type 2 Amount"
+                }
+              },
+              "queryRef": "Dax_house.Type 2 Amount",
+              "nativeQueryRef": "Type 2 Amount",
+              "active": true,
+              "displayName": "Type 2"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax_house"
+                    }
+                  },
+                  "Property": "MTC Amount"
+                }
+              },
+              "queryRef": "Dax_house.MTC Amount",
+              "nativeQueryRef": "MTC Amount",
+              "active": true,
+              "displayName": "MTC"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax_house"
+                    }
+                  },
+                  "Property": "Recommended Penalty"
+                }
+              },
+              "queryRef": "Dax_house.Recommended Penalty",
+              "nativeQueryRef": "Recommended Penalty",
+              "active": true,
+              "displayName": "Recommended"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dax_house"
+                    }
+                  },
+                  "Property": "Referrals"
+                }
+              },
+              "queryRef": "Dax_house.Referrals",
+              "nativeQueryRef": "Referrals",
+              "active": true,
+              "displayName": "Referrals"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EADFDF'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Entity Inspected at a glance'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Click a column heading to sort'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.1
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

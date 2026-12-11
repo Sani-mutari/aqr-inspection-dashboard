@@ -1,0 +1,5 @@
+# Power BI Desktop local files (machine-specific; not for source control)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.abf
+~$*
